@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Startup Story</a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="newpost.html">Write</a></li>
+                <li><a href="search.html">Search</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Search Results</h1>
+        <section id="search-results">
+            <form id="search-form">
+                <input type="text" id="search-input" placeholder="Search...">
+                <button type="submit">Search</button>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>© 2025 Startup Story</p>
+    </footer>
+    <script type="module">
+        import data from "./data.js";
+        const searchForm = document.getElementById("search-form");
+        const searchInput = document.getElementById("search-input");
+        const searchResults = document.getElementById("search-results");
+        searchForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const searchTerm = searchInput.value.toLowerCase();
+            const results = data.filter(post => post.title.toLowerCase().includes(searchTerm));
+            searchResults.innerHTML = "";
+            results.forEach(post => {
+                const postElement = document.createElement("div");
+                postElement.classList.add("post");
+                postElement.innerHTML = `
+                <h2>${post.title}</h2>
+                <p><strong>By:</strong> ${post.author}</p>
+                <p><em>${post.date}</em></p>
+                <a href="post.html?id=${post.id}">Read More</a>
+                `;
+                searchResults.appendChild(postElement);
+            });
+        });
+    </script>
+</body>
+</html>

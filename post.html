@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Startup Story</a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="newpost.html">Write</a></li>
+                <li><a href="search.html">Search</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="post-container"></section>
+    </main>
+    <footer>
+        <p>© 2025 Startup Story</p>
+    </footer>
+    <script type="module">
+        import data from "./data.js";
+
+        const post_container = document.getElementById("post-container");
+
+        const postId = new URLSearchParams(window.location.search).get("id");
+
+        const post = data.find(post => post.id === parseInt(postId));
+
+        if (post) {
+            post_container.innerHTML = `
+            <h1>${post.title}</h1>
+            <p><strong>By:</strong> ${post.author}</p>
+            <p><em>${post.date}</em></p>
+            <p>${post.content}</p>
+            `;
+        } else {
+            post_container.innerHTML = "Post not found";
+        }
+    </script>
+</body>
+</html>

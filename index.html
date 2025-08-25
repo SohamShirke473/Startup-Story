@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Story</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Startup Story</a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="newpost.html">Write</a></li>
+                <li><a href="search.html">Search</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Latest Posts</h1>
+        <section id="posts-container"></section>
+        <button class="load-more">Load More</button>
+    </main>
+    <footer>
+        <p>© 2025 Startup Story</p>
+    </footer>
+
+
+    <script type="module">
+        import data from "./data.js";
+
+        const posts_container = document.getElementById("posts-container");
+
+        let currentIndex = 0;
+        const postsPerPage = 5;
+
+        function renderPosts() {
+            const nextPosts = data.slice(currentIndex, currentIndex + postsPerPage);
+
+            nextPosts.forEach(post => {
+                const postElement = document.createElement("div");
+                postElement.classList.add("post");
+                postElement.innerHTML = `
+                <h2>${post.title}</h2>
+                <p><strong>By:</strong> ${post.author}</p>
+                <p><em>${post.date}</em></p>
+                <a href="post.html?id=${post.id}">Read More</a>
+                `;
+                posts_container.appendChild(postElement);
+            });
+
+            currentIndex += postsPerPage;
+
+
+            if (currentIndex >= data.length) {
+                loadMoreBtn.style.display = "none";
+            }
+        }
+
+        const loadMoreBtn = document.querySelector(".load-more");
+        loadMoreBtn.addEventListener("click", renderPosts);
+
+
+        renderPosts();
+
+    </script>
+</body>
+
+</html>
